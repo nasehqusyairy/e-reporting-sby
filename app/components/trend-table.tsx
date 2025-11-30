@@ -5,9 +5,9 @@ import {
     TableHead,
     TableHeader,
     TableRow
-} from "../ui/table"
+} from "./ui/table"
 
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "../ui/tabs"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs"
 import { toRupiah } from "~/lib/to-rupiah"
 
 export default ({ data }: {
@@ -61,7 +61,7 @@ export default ({ data }: {
                                 <TableCell className="text-right">{el.year}</TableCell>
                                 <TableCell className="text-right">{toRupiah(el.target)}</TableCell>
                                 <TableCell className="text-right">{toRupiah(el.realization)}</TableCell>
-                                <TableCell className="text-right">{Math.round(el.percent)}%</TableCell>
+                                <TableCell className="text-right">{el.percent.toFixed(2)}%</TableCell>
                             </TableRow>
                         ))}
                     </TableBody>

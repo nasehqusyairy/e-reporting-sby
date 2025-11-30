@@ -10,6 +10,7 @@ import { Button } from "../ui/button"
 import { Link, NavLink } from "react-router"
 import { Separator } from "../ui/separator"
 import { navigation } from "~/lib/nav-links"
+import { SunMoon } from "lucide-react"
 
 export default () => (
     <NavigationMenu viewport={false} className="hidden lg:block">
@@ -39,6 +40,15 @@ export default () => (
                 ) : item.label === 'separator' ? (
                     <NavigationMenuItem key={index}>
                         <Separator orientation="vertical" className="h-8!" />
+                    </NavigationMenuItem>
+                ) : item.label === 'theme' ? (
+                    <NavigationMenuItem key={item.label}>
+                        <Button size={"icon"} variant={"outline"} onClick={() => {
+                            localStorage.theme = localStorage.theme === "dark" ? "light" : "dark"
+                            document.documentElement.classList.toggle("dark")
+                        }}>
+                            <SunMoon />
+                        </Button>
                     </NavigationMenuItem>
                 ) : (
                     <NavigationMenuItem key={item.label}>

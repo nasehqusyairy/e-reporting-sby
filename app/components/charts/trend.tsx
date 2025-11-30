@@ -1,19 +1,8 @@
 import { Bar, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, XAxis, YAxis } from "recharts";
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "../ui/chart";
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from "~/components/ui/chart";
+import type { TrendTotalItem } from "~/lib/five-year-analysis";
 
-export default function StackedBelanjaChart({ data }: { data: any[] }) {
-
-    // Ambil nama kategori dari key selain "year"
-    const exclude = [
-        'year',
-        'target',
-        'Target',
-        'realization',
-        'remaining'
-    ];
-
-    const categories = Object.keys(data[0]).filter(key => !exclude.includes(key));
-
+export default ({ data }: { data: TrendTotalItem[] }) => {
     return (
         <ChartContainer
             config={{}}
@@ -28,14 +17,7 @@ export default function StackedBelanjaChart({ data }: { data: any[] }) {
                     <CartesianGrid />
 
                     <Legend />
-                    {categories.map((cat, index) => (
-                        <Bar
-                            key={cat}
-                            dataKey={cat}
-                            stackId="a"
-                            fill={`var(--chart-${index + 1})`}
-                        />
-                    ))}
+                    <Bar dataKey={'Realisasi'} fill="var(--chart-1)" />
                     <Line type="monotone" dataKey={'Target'} />
                 </ComposedChart>
             </ResponsiveContainer>

@@ -1,6 +1,6 @@
 export type NavigationItem = {
     label: string;
-    href: string;
+    href?: string;
     isButton?: boolean;
     children?: NavigationItem[];
 }
@@ -11,4 +11,6 @@ export const navigation: NavigationItem[] = [
     { label: "Perbandingan", href: "/compare" },
 
     { label: "Admin", href: "http://localhost:5000", isButton: true },
+    { label: "separator", },
+    { label: "theme", },
 ]

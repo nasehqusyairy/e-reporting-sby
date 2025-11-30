@@ -1,46 +1,26 @@
-import { Bar, CartesianGrid, ComposedChart, Legend, Line, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "../ui/chart";
+import { Bar, CartesianGrid, ComposedChart, Legend, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from "~/components/ui/chart";
+import type { ProportionItem } from "~/lib/five-year-analysis";
+import type { ICategory } from "~/models/schema";
 
-type Props = {
-    data: Record<string, number>[]
-}
-
-export default ({ data }: Props) => {
-
-    // Ambil nama kategori dari key selain "year"
-    const exclude = [
-        'year',
-        'target',
-        'realization',
-        'percent',
-        'remaining',
-        'average',
-        'Rata-rata'
-    ];
-
-    const categories = Object.keys(data[0]).filter(key => !exclude.includes(key));
-
+export default ({ data, categories }: { data: ProportionItem[], categories: ICategory[] }) => {
     return (
-        <ChartContainer config={{}} className="w-full h-[400px]">
+        <ChartContainer
+            config={{}}
+            className="w-full h-[400px]"
+        >
             <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={data}>
                     <XAxis dataKey="year" />
-                    <YAxis tickFormatter={(v) => `${v}%`} />
+                    <YAxis tickFormatter={(val) => `${val}%`} />
 
                     <ChartTooltip content={<ChartTooltipContent />} />
                     <CartesianGrid />
 
                     <Legend />
-
-                    {categories.map((cat, index) => (
-                        <Bar
-                            key={cat}
-                            dataKey={cat}
-                            stackId="a"
-                            fill={`var(--chart-${index + 1})`}
-                        />
+                    {[...categories, { description: 'Sisa' }].map((el, i) => (
+                        <Bar dataKey={el.description} stackId={'a'} fill={`var(--chart-${i + 1})`} />
                     ))}
-                    <Line type={"monotone"} dataKey={'Rata-rata'} />
                     <ReferenceLine
                         y={100}
                         stroke="var(--muted-foreground)"

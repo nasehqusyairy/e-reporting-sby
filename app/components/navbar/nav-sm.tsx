@@ -11,7 +11,7 @@ import {
     CollapsibleTrigger,
 } from "~/components/ui/collapsible"
 import { Button } from "../ui/button"
-import { ChevronsUpDown, Menu } from "lucide-react"
+import { ChevronsUpDown, Menu, SunMoon } from "lucide-react"
 import { Link, NavLink } from "react-router"
 import { Separator } from "../ui/separator"
 import { navigation } from "~/lib/nav-links"
@@ -59,15 +59,28 @@ export default () => (
                         </Button>
                     ) : item.label === 'separator' ? (
                         <Separator orientation="horizontal" key={`separator-${index}`} />
-                    ) : (
-                        <NavLink
+                    ) : item.label === 'theme' ? (
+                        <Button
+                            className="w-full"
                             key={item.label}
-                            to={item.href ?? "#"}
-                            className="hover:bg-secondary p-2 rounded w-full nav-link"
+                            variant={"outline"}
+                            onClick={() => {
+                                localStorage.theme = localStorage.theme === "dark" ? "light" : "dark"
+                                document.documentElement.classList.toggle("dark")
+                            }}
                         >
-                            {item.label}
-                        </NavLink>
+                            <SunMoon /> Ganti Tema
+                        </Button>
                     )
+                        : (
+                            <NavLink
+                                key={item.label}
+                                to={item.href ?? "#"}
+                                className="hover:bg-secondary p-2 rounded w-full nav-link"
+                            >
+                                {item.label}
+                            </NavLink>
+                        )
                 )}
             </div>
         </SheetContent>

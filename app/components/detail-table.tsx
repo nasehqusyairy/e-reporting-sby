@@ -1,5 +1,5 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "~/components/ui/table";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toRupiah } from "~/lib/to-rupiah";
 import type { IActivity, IExpense, IProgram, ISubCategory } from "~/models/schema";
 import { ChevronDown, ChevronRight } from "lucide-react";
@@ -7,7 +7,15 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 export default ({
     treeData
 }: { treeData: any }) => {
-    const [openSubcategories, setOpenSubcategories] = useState<Set<string>>(new Set());
+    // Initialize with all subcategories open by default
+    const [openSubcategories, setOpenSubcategories] = useState<Set<string>>(() => {
+        return new Set(treeData.map((subcategory: ISubCategory) => subcategory.id));
+    });
+
+    useEffect(() => {
+        // kososngkan openSubcategories saat komponen dimount
+        setOpenSubcategories(new Set());
+    }, []);
 
     const toggleSubcategory = (subcategoryId: string) => {
         const newOpen = new Set(openSubcategories);

@@ -37,7 +37,7 @@ function NavigationMenuList({
     <NavigationMenuPrimitive.List
       data-slot="navigation-menu-list"
       className={cn(
-        "group flex flex-1 justify-center items-center gap-1 list-none",
+        "group flex flex-1 justify-center items-center gap-2 list-none",
         className
       )}
       {...props}

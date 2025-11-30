@@ -1,15 +1,15 @@
 import { Card, CardContent } from "~/components/ui/card";
 import { Expense } from "~/.server/model";
 import type { ICategory, IExpense } from "~/models/schema";
-import TrendTable from "~/components/tables/trend";
+import TrendTable from "~/components/trend-table";
 import type { LoaderFunction } from "react-router";
 import { mastersContext } from "~/context";
 import { fiveYearAnalysis } from "~/lib/five-year-analysis";
-import FiveYearsTrend from "~/components/charts/home/trend";
-import FiveYearsAccountTrend from "~/components/charts/home/account-trend";
-import AverageTrend from "~/components/charts/home/average-trend";
-import TargetProportion from "~/components/charts/home/target-proportion";
-import RealizationProportion from "~/components/charts/home/realization-proportion";
+import FiveYearsTrend from "~/components/charts/trend";
+import FiveYearsAccountTrend from "~/components/charts/account-trend";
+import AverageTrend from "~/components/charts/average-trend";
+import TargetProportion from "~/components/charts/target-proportion";
+import RealizationProportion from "~/components/charts/realization-proportion";
 import Jumbotron from "~/components/jumbotron";
 
 type LoaderData = {
